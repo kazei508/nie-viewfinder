@@ -1,5 +1,7 @@
 # 捏捏的取景框（nie-viewfinder）
 
+English version: [README.en.md](./README.en.md)
+
 BEJ48 TEAM B 聂渝景（捏捏）非官方粉丝应援站，纯前端静态站。
 
 - 线上地址：https://nyjfans.top
@@ -30,6 +32,7 @@ npm run dev     # 本地开发，默认端口 8001
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | 协作开发上手指南：权限、环境、分支提交规范、发版与更新日志、项目结构 |
 | [CONTRIBUTING.en.md](./CONTRIBUTING.en.md) | 英文版协作指南 |
 | [DEPLOY.md](./DEPLOY.md) | Cloudflare Pages 部署配置、环境变量、字体维护说明 |
+| [DEPLOY.en.md](./DEPLOY.en.md) | 英文版部署说明 |
 
 ## 目录概览
 

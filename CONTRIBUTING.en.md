@@ -5,7 +5,7 @@
 > "捏捏的取景框" (Nie Nie's Viewfinder) — an unofficial fan site for Nie YuJing (Nie Nie, BEJ48 TEAM B). A pure front-end static site.
 > Live: https://nyjfans.top 　Repo: https://github.com/kazei508/nie-viewfinder
 
-This guide covers everything a new contributor needs to go from cloning the code to submitting a change. Deployment settings are documented in [`DEPLOY.md`](./DEPLOY.md).
+This guide covers everything a new contributor needs to go from cloning the code to submitting a change. Deployment settings are documented in [`DEPLOY.en.md`](./DEPLOY.en.md).
 
 ---
 
@@ -203,7 +203,7 @@ All section components live in `src/pages/HomePage/sections/`. To add a new home
 
 - **Never commit secrets, tokens, or passwords.** Cloudflare and GitHub authorization live in the platform dashboard and local Git config, not in the repo. `node_modules/`, `dist/`, and `logs/` are ignored — do not force them in.
 - **Copyright**: this is an unofficial fan site. Names, photos, footage, and text belong to their original owners and Beijing STAR48 Media; added content is for non-commercial display only and does not represent the official group.
-- **Fonts**: after adding a large amount of new Chinese copy, rerun the font subsetting script per section 4 of `DEPLOY.md`; otherwise new characters fall back to system fonts. Ordinary copy tweaks usually do not require this.
+- **Fonts**: after adding a large amount of new Chinese copy, rerun the font subsetting script per section 4 of `DEPLOY.en.md`; otherwise new characters fall back to system fonts. Ordinary copy tweaks usually do not require this.
 - Do not modify `src/components/ui/*` (locked shadcn/ui components) or the build entry/config. Ask the maintainer first if unsure.
 - **Visual style**: the whole site follows a cold-silver viewfinder language — square or near-square corners, 1px thin lines, generous whitespace, low-saturation cool silver. Avoid pink-purple gradients, hearts, rounded large cards, or any cutesy look. Placeholder ("to be filled") fields use a dashed border with muted text; do not hard-code placeholder copy into the page.
 - Keep the fixed facts in the site (name, nickname, birthday, representative color, fan club name, etc.) consistent with the current `src/data/`; verify before editing rather than relying on memory.

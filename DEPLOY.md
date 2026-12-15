@@ -1,5 +1,7 @@
 # 部署到 Cloudflare Pages（Git 集成）
 
+English version: [DEPLOY.en.md](./DEPLOY.en.md)
+
 本站为纯前端静态站：无运行时后端接口、无鉴权依赖，字体与图片全部自托管，构建产物可直接作为静态站根目录。
 
 ## 1. Cloudflare Pages 配置
