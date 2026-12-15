@@ -134,15 +134,17 @@ The site is **not updated on a fixed schedule**. Changes batch up and ship toget
 4. Open PRs for the feature branches; after review, merge them into `main`. Cloudflare deploys automatically.
 5. Tag and push the release version (see 7.3).
 
-### 7.3 Version numbers (date-based)
+### 7.3 Version numbers (semantic versioning)
 
-- Format: `vYYYY.MM.DD`, e.g. `v2026.12.15`.
-- For a second release on the same day, append a sequence: `v2026.12.15.1`, `v2026.12.15.2`.
+- Format: `vMAJOR.MINOR.PATCH`, e.g. `v1.0.0`.
+  - `MAJOR`: a major overhaul or a breaking structural change;
+  - `MINOR`: a new feature / content section;
+  - `PATCH`: a small fix, copy or style tweak.
 - Tag the commit that was merged into `main` for the release:
 
   ```bash
-  git tag v2026.12.15
-  git push origin v2026.12.15
+  git tag v1.0.0
+  git push origin v1.0.0
   ```
 
 ### 7.4 Changelog entries
