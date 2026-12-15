@@ -22,8 +22,8 @@ English version: [CONTRIBUTING.en.md](./CONTRIBUTING.en.md)
 | 工具 | 版本要求 | 说明 |
 | --- | --- | --- |
 | Git | 任意较新版本 | 版本控制 |
-| Node.js | **20 或 22**（本机验证为 22.23.2） | 运行构建与开发服务器 |
-| npm | 随 Node 自带（本机 10.9.8） | 包管理 |
+| Node.js | **20 或 22** | 运行构建与开发服务器 |
+| npm | 随 Node 自带 | 包管理 |
 | Git Bash | Windows 用户建议安装 | 用于执行仓库里的 `.sh` 脚本 |
 
 安装后在终端核对：
@@ -34,7 +34,7 @@ npm -v
 git --version
 ```
 
-> 网络提示：如果本机直连 GitHub 超时，需要给 Git 配置本机代理（例如 `git config --global http.proxy http://127.0.0.1:7890`）；能直连则跳过。代理地址按你自己的代理软件端口为准。
+> 网络提示：如果本机直连 GitHub 超时，可给 Git 配置本机代理（`git config --global http.proxy http://127.0.0.1:<端口>`）；能直连则跳过，端口以你自己的代理软件为准。
 
 ## 三、拉取代码并安装依赖
 
@@ -87,7 +87,7 @@ bash tools/build-static.sh
 
 产物输出到 `dist/`（该目录已被 git 忽略，不会提交）。构建成功、无报错即可。
 
-> 注意：不要用 `npm run build` 来验证线上产物——那是平台预留脚本，会注入平台路径前缀；线上 Cloudflare Pages 用的是 `bash tools/build-static.sh`，详见 `DEPLOY.md`。
+> 注意：线上产物请用 `bash tools/build-static.sh` 验证；`npm run build` 不是线上构建命令，详见 `DEPLOY.md`。
 
 ## 六、分支与提交规范（重要）
 
@@ -136,7 +136,7 @@ bash tools/build-static.sh
 
 ### 7.3 版本号（日期版）
 
-- 格式：`vYYYY.MM.DD`，例如首版 `v2026.12.14`。
+- 格式：`vYYYY.MM.DD`，例如 `v2026.12.15`。
 - 同一天需要发第二个版本时，追加序号：`v2026.12.15.1`、`v2026.12.15.2`。
 - 标签打在发版合并到 `main` 的提交上：
 
@@ -178,7 +178,7 @@ nie-viewfinder/
 │   └── pages/
 │       └── HomePage/
 │           └── sections/   # 首页各板块组件
-├── scripts/               # dev / 平台构建脚本（一般不用改）
+├── scripts/               # dev / 构建脚本（一般不用改）
 ├── tools/                 # 静态构建、字体处理脚本
 ├── DEPLOY.md              # Cloudflare Pages 部署配置说明
 └── CONTRIBUTING.md        # 本指南
@@ -205,4 +205,5 @@ nie-viewfinder/
 - **版权口径**：本站为非官方粉丝应援站，站内姓名、公式照、影像、文字版权归原作者及北京丝芭文化传媒所有；新增内容仅作非商业展示，不代表官方。
 - **字体**：页面新增了大量汉字文案后，需按 `DEPLOY.md` 第四节重跑字体子集脚本，否则新字会回退到系统字体；常规文案调整一般不涉及。
 - **不要改** `src/components/ui/*`（shadcn/ui 内置组件，版本锁定）和构建入口相关配置；有疑问先和主理人确认。
+- **视觉风格**：全站沿用冷银取景器语言——直角或极小圆角、1px 细线、大留白、低饱和冷银；不要引入粉紫渐变、爱心、圆润大卡片等甜美风格元素。「待补充」字段用虚线框 + 弱化文字呈现，不要把占位文案写死在页面里。
 - 站点当前的固定口径（人名、昵称、生日、应援色、粉丝名等）以 `src/data/` 现有内容为准，修改前核对，不要凭记忆改动。

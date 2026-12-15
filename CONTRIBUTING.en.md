@@ -22,8 +22,8 @@ Install these tools once:
 | Tool | Version | Notes |
 | --- | --- | --- |
 | Git | any recent version | Version control |
-| Node.js | **20 or 22** (verified on 22.23.2) | Runs the dev server and build |
-| npm | bundled with Node (10.9.8 verified) | Package manager |
+| Node.js | **20 or 22** | Runs the dev server and build |
+| npm | bundled with Node | Package manager |
 | Git Bash | recommended on Windows | To run the `.sh` scripts in this repo |
 
 Verify in your terminal:
@@ -34,7 +34,7 @@ npm -v
 git --version
 ```
 
-> Network note: if cloning from GitHub times out on a direct connection, configure a local proxy for Git (e.g. `git config --global http.proxy http://127.0.0.1:7890`). Skip this if you can connect directly. Use the proxy port from your own proxy tool.
+> Network note: if cloning from GitHub times out on a direct connection, configure a local proxy for Git (e.g. `git config --global http.proxy http://127.0.0.1:<port>`). Skip this if you can connect directly; use the port from your own proxy tool.
 
 ## 3. Clone & Install Dependencies
 
@@ -87,7 +87,7 @@ bash tools/build-static.sh
 
 Output goes to `dist/` (git-ignored; do not commit it). A clean, error-free build is good to go.
 
-> Do **not** use `npm run build` to verify the production output — that is the legacy platform script and injects a platform path prefix. Cloudflare Pages uses `bash tools/build-static.sh`; see `DEPLOY.md` for details.
+> Use `bash tools/build-static.sh` to verify the production output; `npm run build` is not the production build command. See `DEPLOY.md` for details.
 
 ## 6. Branch & Commit Conventions (Important)
 
@@ -136,7 +136,7 @@ The site is **not updated on a fixed schedule**. Changes batch up and ship toget
 
 ### 7.3 Version numbers (date-based)
 
-- Format: `vYYYY.MM.DD`, e.g. the first release `v2026.12.14`.
+- Format: `vYYYY.MM.DD`, e.g. `v2026.12.15`.
 - For a second release on the same day, append a sequence: `v2026.12.15.1`, `v2026.12.15.2`.
 - Tag the commit that was merged into `main` for the release:
 
@@ -178,7 +178,7 @@ nie-viewfinder/
 │   └── pages/
 │       └── HomePage/
 │           └── sections/  # Home page section components
-├── scripts/               # dev / legacy platform build scripts (usually untouched)
+├── scripts/               # dev / build scripts (usually untouched)
 ├── tools/                 # Static build and font processing scripts
 ├── DEPLOY.md              # Cloudflare Pages deployment reference
 └── CONTRIBUTING.md        # Chinese version of this guide
@@ -205,4 +205,5 @@ All section components live in `src/pages/HomePage/sections/`. To add a new home
 - **Copyright**: this is an unofficial fan site. Names, photos, footage, and text belong to their original owners and Beijing STAR48 Media; added content is for non-commercial display only and does not represent the official group.
 - **Fonts**: after adding a large amount of new Chinese copy, rerun the font subsetting script per section 4 of `DEPLOY.md`; otherwise new characters fall back to system fonts. Ordinary copy tweaks usually do not require this.
 - Do not modify `src/components/ui/*` (locked shadcn/ui components) or the build entry/config. Ask the maintainer first if unsure.
+- **Visual style**: the whole site follows a cold-silver viewfinder language — square or near-square corners, 1px thin lines, generous whitespace, low-saturation cool silver. Avoid pink-purple gradients, hearts, rounded large cards, or any cutesy look. Placeholder ("to be filled") fields use a dashed border with muted text; do not hard-code placeholder copy into the page.
 - Keep the fixed facts in the site (name, nickname, birthday, representative color, fan club name, etc.) consistent with the current `src/data/`; verify before editing rather than relying on memory.

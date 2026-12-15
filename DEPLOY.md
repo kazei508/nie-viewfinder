@@ -1,7 +1,6 @@
 # 部署到 Cloudflare Pages（Git 集成）
 
-本站已做迁出妙搭（Miaoda / Lark APaaS）的适配：无水印组件、无运行时后端接口、无鉴权依赖，
-字体与图片全部自托管，构建产物可直接作为静态站根目录。
+本站为纯前端静态站：无运行时后端接口、无鉴权依赖，字体与图片全部自托管，构建产物可直接作为静态站根目录。
 
 ## 1. Cloudflare Pages 配置
 
@@ -14,7 +13,7 @@
 | Node.js version | `20` 或 `22`（环境变量 `NODE_VERSION=20`） |
 
 `bash tools/build-static.sh` 做的事：根路径 `vite build` → 把 `public/` 并入 `dist/` →
-清理平台注入的监控脚本与 `{{...}}` 占位符 → 删除 sourcemap 与平台 `routes.json`。
+清理注入脚本与占位符 → 删除 sourcemap 与 `routes.json`。
 
 手动等价命令（不想跑脚本时）：
 
@@ -33,8 +32,8 @@ CLIENT_BASE_PATH=/ ASSETS_CDN_PATH=/ npx vite build --outDir dist --emptyOutDir 
 | `ASSETS_CDN_PATH` | `/` | 同上，静态资源走站点自身域名 |
 | `NODE_VERSION` | `20` | 构建 Node 版本 |
 
-> 不要设置 `MIAODA_APP_ID`。本仓库的 `npm run build` 是妙搭平台脚本（会注入 `/app/<appId>/` 前缀并输出分层目录），
-> Cloudflare Pages 请使用 `bash tools/build-static.sh` 或上表中的手动等价命令。
+> 不要设置 `MIAODA_APP_ID`。Cloudflare Pages 请使用 `bash tools/build-static.sh` 或上表中的手动等价命令；
+> `npm run build` 不是线上构建命令。
 
 不要在 Cloudflare 侧设置 `NODE_ENV=production`：Vite 与构建插件在 devDependencies 中，
 若 `NODE_ENV=production`，`npm ci` 会跳过 devDependencies 导致构建失败。
@@ -43,7 +42,7 @@ CLIENT_BASE_PATH=/ ASSETS_CDN_PATH=/ npx vite build --outDir dist --emptyOutDir 
 
 ```
 dist/
-├── index.html          # 入口，已清理平台注入的 performance 脚本与 {{appAvatar}} 占位符
+├── index.html          # 入口
 ├── assets/             # 打包后的 JS / CSS（hash 名，引用为 /assets/...）
 ├── fonts/              # 自托管字体
 │   ├── fonts.css       # Noto Sans SC / Noto Serif SC / Oswald / IBM Plex Mono / Playfair Display
