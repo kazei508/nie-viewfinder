@@ -330,3 +330,15 @@ export const SHOW_STATS: IShowStat[] = STAT_ORDER.map(({ key, label, withSpan })
   const items = ALL_PERFORMANCES.filter((item) => classifyShow(item.show) === key);
   return { label, count: items.length, ...(withSpan ? { span: dateSpan(items) } : {}) };
 });
+
+export interface IMilestone {
+  label: string;
+  date: string;
+  show: string;
+}
+
+/** 场数成就里程碑（按非助演累计；序号为 50 的倍数即记录，后续新增场次自动纳入） */
+export const MILESTONES: IMilestone[] = MAIN_PERFORMANCES.flatMap((item, idx) => {
+  const step = idx + 1;
+  return step % 50 === 0 ? [{ label: `${step}场达成：`, date: item.date, show: item.show }] : [];
+});
