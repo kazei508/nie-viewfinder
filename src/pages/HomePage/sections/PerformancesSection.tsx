@@ -3,7 +3,7 @@ import { Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import SectionHeading from '@/components/SectionHeading';
-import { PERFORMANCE_TOTAL, PERFORMANCE_YEARS } from '@/data/performances';
+import { PERFORMANCE_TOTAL, PERFORMANCE_YEARS, SHOW_STATS } from '@/data/performances';
 import {
   BODY,
   CARD_HOVER,
@@ -14,21 +14,6 @@ import {
 import { cn } from '@/lib/utils';
 
 const MONO = "font-['IBM_Plex_Mono']";
-
-/** 分类统计口径（固定统计结果，前端写死，不做实时计算） */
-const SHOW_STATS: { label: string; count: number; span?: string }[] = [
-  { label: '《我的舞台》', count: 27, span: '2023.03.18 —— 2023.09.30' },
-  { label: '《B A FIGHTER》', count: 22, span: '2023.10.01 —— 2024.04.27' },
-  { label: '《B A FIGHTER 2.0》', count: 38, span: '2024.05.02 —— 2025.05.24' },
-  { label: '《B·RISE梦之门》', count: 52, span: '2025.05.31 —— 2026.10.25' },
-  { label: '《不眠之夜》', count: 6, span: '2026.11.14 —— 2026.12.13' },
-  { label: '代役', count: 26 },
-  { label: '助演', count: 7 },
-  { label: '其他特殊场次', count: 51 },
-];
-
-/** 上述分类合计（固定值） */
-const SHOW_STATS_TOTAL = 229;
 
 /** 四个年份的取景面板色板：枚红 / 金 / 蓝 / 粉四色相的低饱和浅色版本（底色 + 文字 + 描边 + 年份字体气质） */
 const YEAR_PALETTES = [
@@ -194,7 +179,7 @@ export default function PerformancesSection() {
                   GOLD,
                 )}
               >
-                {SHOW_STATS_TOTAL}
+                {PERFORMANCE_TOTAL}
               </span>
               <span className="text-[12px] font-bold leading-none text-[#5C666F]">场</span>
             </div>
@@ -271,13 +256,13 @@ export default function PerformancesSection() {
 
                       <span className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
                         <span className={cn(MONO, 'text-[13px] font-bold', palette.count)}>
-                          {group.count}
+                          {group.items.length}
                         </span>
                         <span className={cn(MONO, 'text-[10px] font-bold tracking-[0.18em]', palette.meta)}>
                           SHOWS
                         </span>
                         <span className={cn('text-[11px] font-bold tracking-[0.04em]', palette.meta)}>
-                          / {group.count} 场
+                          / {group.items.length} 场
                         </span>
                       </span>
                     </span>
