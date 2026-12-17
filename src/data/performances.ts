@@ -334,11 +334,12 @@ export const SHOW_STATS: IShowStat[] = STAT_ORDER.map(({ key, label, withSpan })
 export interface IMilestone {
   label: string;
   date: string;
+  show: string;
 }
 
 /** 场数成就里程碑（按非助演累计；未达成的节点不展示） */
 const MILESTONE_STEPS = [50, 100, 150, 200];
 export const MILESTONES: IMilestone[] = MILESTONE_STEPS.flatMap((step) => {
   const item = MAIN_PERFORMANCES[step - 1];
-  return item ? [{ label: `${step}场`, date: item.date }] : [];
+  return item ? [{ label: `${step}场达成：`, date: item.date, show: item.show }] : [];
 });
