@@ -3,7 +3,7 @@ import { Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import SectionHeading from '@/components/SectionHeading';
-import { PERFORMANCE_TOTAL, PERFORMANCE_YEARS, SHOW_STATS } from '@/data/performances';
+import { PERFORMANCE_TOTAL, PERFORMANCE_YEARS, SHOW_STATS, isGuestShow } from '@/data/performances';
 import {
   BODY,
   CARD_HOVER,
@@ -214,6 +214,7 @@ export default function PerformancesSection() {
           {PERFORMANCE_YEARS.map((group, index) => {
             const isOpen = openYears.includes(group.year);
             const palette = YEAR_PALETTES[index % YEAR_PALETTES.length];
+            const mainItems = group.items.filter((item) => !isGuestShow(item.show));
 
             return (
               <article
@@ -256,13 +257,13 @@ export default function PerformancesSection() {
 
                       <span className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
                         <span className={cn(MONO, 'text-[13px] font-bold', palette.count)}>
-                          {group.items.length}
+                          {mainItems.length}
                         </span>
                         <span className={cn(MONO, 'text-[10px] font-bold tracking-[0.18em]', palette.meta)}>
                           SHOWS
                         </span>
                         <span className={cn('text-[11px] font-bold tracking-[0.04em]', palette.meta)}>
-                          / {group.items.length} 场
+                          / {mainItems.length} 场
                         </span>
                       </span>
                     </span>
@@ -297,9 +298,13 @@ export default function PerformancesSection() {
                         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                           <span className={cn(MONO, 'text-[11px] tracking-[0.12em]', GOLD)}>{item.date}</span>
                           <span aria-hidden="true" className="h-px w-3 bg-[#8A672A]/35" />
-                          <span className={cn(MONO, 'text-[9px] tracking-[0.12em] text-[#8B949B]')}>
-                            {`NO.${String(item.no).padStart(3, '0')}`}
-                          </span>
+                          {isGuestShow(item.show) ? (
+                            <span className={cn(MONO, 'text-[9px] tracking-[0.12em] text-[#8B949B]')}>【助演】</span>
+                          ) : (
+                            <span className={cn(MONO, 'text-[9px] tracking-[0.12em] text-[#8B949B]')}>
+                              {`NO.${String(item.no).padStart(3, '0')}`}
+                            </span>
+                          )}
                         </div>
 
                         {/* 公演名称另起一行 */}
