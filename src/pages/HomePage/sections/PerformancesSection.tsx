@@ -3,7 +3,7 @@ import { Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import SectionHeading from '@/components/SectionHeading';
-import { PERFORMANCE_TOTAL, PERFORMANCE_YEARS, SHOW_STATS, isGuestShow } from '@/data/performances';
+import { PERFORMANCE_TOTAL, PERFORMANCE_YEARS, SHOW_STATS, MILESTONES, isGuestShow } from '@/data/performances';
 import {
   BODY,
   CARD_HOVER,
@@ -166,6 +166,21 @@ export default function PerformancesSection() {
                   ) : null}
                 </div>
               ))}
+            </div>
+
+            {/* 场数成就：50/100/150/200 场达成记录 */}
+            <div className="flex flex-col gap-1.5 border-t border-dotted border-[#0F1418]/15 pt-2.5">
+              <span className={cn(MONO, 'text-[9px] tracking-[0.24em] text-[#8B949B]')}>
+                MILESTONES
+              </span>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                {MILESTONES.map((m) => (
+                  <span key={m.label} className="flex items-baseline gap-1.5">
+                    <span className={cn(MONO, 'text-[12px] font-bold leading-none', GOLD)}>{m.label}</span>
+                    <span className={cn(MONO, 'text-[10px] tracking-[0.08em] text-[#5C666F]')}>{m.date}</span>
+                  </span>
+                ))}
+              </div>
             </div>
 
             {/* 合计：单独收尾一块，字号明显大于分类数字 */}
