@@ -337,9 +337,8 @@ export interface IMilestone {
   show: string;
 }
 
-/** 场数成就里程碑（按非助演累计；未达成的节点不展示） */
-const MILESTONE_STEPS = [50, 100, 150, 200];
-export const MILESTONES: IMilestone[] = MILESTONE_STEPS.flatMap((step) => {
-  const item = MAIN_PERFORMANCES[step - 1];
-  return item ? [{ label: `${step}场达成：`, date: item.date, show: item.show }] : [];
+/** 场数成就里程碑（按非助演累计；序号为 50 的倍数即记录，后续新增场次自动纳入） */
+export const MILESTONES: IMilestone[] = MAIN_PERFORMANCES.flatMap((item, idx) => {
+  const step = idx + 1;
+  return step % 50 === 0 ? [{ label: `${step}场达成：`, date: item.date, show: item.show }] : [];
 });
