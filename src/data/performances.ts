@@ -12,14 +12,12 @@ export interface IPerformance {
 
 export interface IPerformanceYear {
   year: string;
-  count: number;
   items: IPerformance[];
 }
 
 export const PERFORMANCE_YEARS: IPerformanceYear[] = [
   {
     year: '2023',
-    count: 47,
     items: [
       { no: 1, date: '2023.03.18', show: '《我的舞台》&张智杰生日公演' },
       { no: 2, date: '2023.04.01', show: '《我的舞台》&王若诗蓝生日公演' },
@@ -72,7 +70,6 @@ export const PERFORMANCE_YEARS: IPerformanceYear[] = [
   },
   {
     year: '2024',
-    count: 53,
     items: [
       { no: 48, date: '2024.01.01', show: 'TEAM B《B A FIGHTER》剧场公演' },
       { no: 49, date: '2024.01.05', show: '联合《红白歌会》返场公演' },
@@ -131,7 +128,6 @@ export const PERFORMANCE_YEARS: IPerformanceYear[] = [
   },
   {
     year: '2025',
-    count: 78,
     items: [
       { no: 101, date: '2025.01.05', show: 'TEAM B《B A FIGHTER》2.0&郑照暄生日公演' },
       { no: 102, date: '2025.01.11', show: 'TEAM B《B A FIGHTER》2.0&黄宣绮生日公演' },
@@ -215,7 +211,6 @@ export const PERFORMANCE_YEARS: IPerformanceYear[] = [
   },
   {
     year: '2026',
-    count: 51,
     items: [
       { no: 179, date: '2026.01.02', show: 'TEAM B《B·RISE梦之门》剧场公演' },
       { no: 180, date: '2026.01.11', show: 'TEAM B《B·RISE梦之门》剧场公演' },
@@ -272,5 +267,58 @@ export const PERFORMANCE_YEARS: IPerformanceYear[] = [
   },
 ];
 
-/** 公演总场次 */
-export const PERFORMANCE_TOTAL = 229;
+type ShowCategory =
+  | '我的舞台'
+  | 'B A FIGHTER'
+  | 'B A FIGHTER 2.0'
+  | 'B·RISE梦之门'
+  | '不眠之夜'
+  | '代役'
+  | '助演'
+  | '其他特殊场次';
+
+/** 按场次标题归类：助演 / 代役优先，其余按公演名前缀匹配 */
+function classifyShow(show: string): ShowCategory {
+  if (show.startsWith('【助演】')) return '助演';
+  if (show.startsWith('【代役】')) return '代役';
+  if (show.includes('《B A FIGHTER》2.0')) return 'B A FIGHTER 2.0';
+  if (show.includes('《B A FIGHTER》')) return 'B A FIGHTER';
+  if (show.includes('《我的舞台》')) return '我的舞台';
+  if (show.includes('《B·RISE梦之门》')) return 'B·RISE梦之门';
+  if (show.includes('《不眠之夜》')) return '不眠之夜';
+  return '其他特殊场次';
+}
+
+export interface IShowStat {
+  label: string;
+  count: number;
+  span?: string;
+}
+
+const STAT_ORDER: { key: ShowCategory; label: string; withSpan: boolean }[] = [
+  { key: '我的舞台', label: '《我的舞台》', withSpan: true },
+  { key: 'B A FIGHTER', label: '《B A FIGHTER》', withSpan: true },
+  { key: 'B A FIGHTER 2.0', label: '《B A FIGHTER 2.0》', withSpan: true },
+  { key: 'B·RISE梦之门', label: '《B·RISE梦之门》', withSpan: true },
+  { key: '不眠之夜', label: '《不眠之夜》', withSpan: true },
+  { key: '代役', label: '代役', withSpan: false },
+  { key: '助演', label: '助演', withSpan: false },
+  { key: '其他特殊场次', label: '其他特殊场次', withSpan: false },
+];
+
+const ALL_PERFORMANCES: IPerformance[] = PERFORMANCE_YEARS.flatMap((year) => year.items);
+
+/** 公演总场次（由明细自动统计） */
+export const PERFORMANCE_TOTAL = ALL_PERFORMANCES.length;
+
+function dateSpan(items: IPerformance[]): string | undefined {
+  if (items.length === 0) return undefined;
+  const dates = items.map((item) => item.date).sort();
+  return `${dates[0]} —— ${dates[dates.length - 1]}`;
+}
+
+/** 分类统计（由明细自动统计，仅主系列展示起止日期） */
+export const SHOW_STATS: IShowStat[] = STAT_ORDER.map(({ key, label, withSpan }) => {
+  const items = ALL_PERFORMANCES.filter((item) => classifyShow(item.show) === key);
+  return { label, count: items.length, ...(withSpan ? { span: dateSpan(items) } : {}) };
+});
