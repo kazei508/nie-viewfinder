@@ -308,8 +308,16 @@ const STAT_ORDER: { key: ShowCategory; label: string; withSpan: boolean }[] = [
 
 const ALL_PERFORMANCES: IPerformance[] = PERFORMANCE_YEARS.flatMap((year) => year.items);
 
-/** 公演总场次（由明细自动统计） */
-export const PERFORMANCE_TOTAL = ALL_PERFORMANCES.length;
+/** 判断是否为助演场次 */
+export function isGuestShow(show: string): boolean {
+  return classifyShow(show) === '助演';
+}
+
+/** 非助演场次明细（助演不计入总场数与年份条数，仅在分类统计单列） */
+const MAIN_PERFORMANCES = ALL_PERFORMANCES.filter((item) => !isGuestShow(item.show));
+
+/** 公演总场次（不含助演，由明细自动统计） */
+export const PERFORMANCE_TOTAL = MAIN_PERFORMANCES.length;
 
 function dateSpan(items: IPerformance[]): string | undefined {
   if (items.length === 0) return undefined;
