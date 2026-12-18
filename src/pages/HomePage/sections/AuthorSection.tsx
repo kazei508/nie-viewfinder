@@ -19,8 +19,21 @@ const STATEMENTS = [
   '若权利人认为相关内容存在侵权，核实后将第一时间删除或修正。',
 ];
 
+interface IChangelog {
+  date: string;
+  text?: string;
+  lines?: string[];
+}
+
 /** 更新日志：后续版本迭代在此追加条目，最新一条排在最前 */
-const CHANGELOG = [
+const CHANGELOG: IChangelog[] = [
+  {
+    date: '2026.12.18',
+    lines: [
+      '修正公演总场次计算规则（不含助演场次），并设置特殊场数达成记录。',
+      '公演条目支持跳转对应 B 站公演回放',
+    ],
+  },
   { date: '2026.12.14', text: '「捏捏的取景框」正式上线，站内内容持续补充完善中。' },
 ];
 
@@ -92,7 +105,11 @@ export default function AuthorSection() {
             {CHANGELOG.map((item) => (
               <li key={item.date} className="flex items-start gap-4">
                 <span className={cn('mt-1 shrink-0 font-mono text-xs leading-relaxed', MUTED)}>{item.date}</span>
-                <p className={cn('text-sm leading-relaxed', BODY)}>{item.text}</p>
+                <div className="flex min-w-0 flex-col gap-1">
+                  {(item.lines ?? [item.text ?? '']).map((line, index) => (
+                    <p key={index} className={cn('text-sm leading-relaxed', BODY)}>{line}</p>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>
