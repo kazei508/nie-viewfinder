@@ -3,7 +3,7 @@ import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import SectionHeading from '@/components/SectionHeading';
-import { NO_RECORDING_TEXT, PENDING_TEXT } from '@/data/config';
+import { GUEST_NOTE_TEXT, NO_RECORDING_TEXT, PENDING_TEXT } from '@/data/config';
 import { PERFORMANCE_TOTAL, PERFORMANCE_YEARS, SHOW_STATS, MILESTONES, isGuestShow } from '@/data/performances';
 import {
   BODY,
@@ -184,6 +184,7 @@ export default function PerformancesSection() {
 
             {/* 场数成就：50/100/150/200 场达成记录 */}
             <div className="flex flex-col gap-1.5 border-t border-dotted border-[#0F1418]/15 pt-2.5">
+              <p className={cn(MONO, 'text-[10px] leading-relaxed text-[#8B949B]')}>{GUEST_NOTE_TEXT}</p>
               <span className={cn(MONO, 'text-[9px] tracking-[0.24em] text-[#8B949B]')}>
                 MILESTONES
               </span>
