@@ -301,17 +301,6 @@ export interface IShowStat {
   span?: string;
 }
 
-const STAT_ORDER: { key: ShowCategory; label: string; withSpan: boolean }[] = [
-  { key: '我的舞台', label: '《我的舞台》', withSpan: true },
-  { key: 'B A FIGHTER', label: '《B A FIGHTER》', withSpan: true },
-  { key: 'B A FIGHTER 2.0', label: '《B A FIGHTER 2.0》', withSpan: true },
-  { key: 'B·RISE梦之门', label: '《B·RISE梦之门》', withSpan: true },
-  { key: '不眠之夜', label: '《不眠之夜》', withSpan: true },
-  { key: '代役', label: '代役', withSpan: false },
-  { key: '助演', label: '助演', withSpan: false },
-  { key: '其他特殊场次', label: '其他特殊场次', withSpan: false },
-];
-
 const ALL_PERFORMANCES: IPerformance[] = PERFORMANCE_YEARS.flatMap((year) => year.items);
 
 /** 判断是否为助演场次 */
@@ -331,11 +320,49 @@ function dateSpan(items: IPerformance[]): string | undefined {
   return `${dates[0]} —— ${dates[dates.length - 1]}`;
 }
 
-/** 分类统计（由明细自动统计，仅主系列展示起止日期） */
-export const SHOW_STATS: IShowStat[] = STAT_ORDER.map(({ key, label, withSpan }) => {
+/** 提取代役场次所属公演名（《...》）；缺省归入其他特殊场次 */
+function deputySetlist(show: string): string {
+  const match = show.match(/《[^》]+》/);
+  return match ? match[0] : '其他特殊场次';
+}
+
+/** 主系列统计行（按场次标题归类，展示起止日期） */
+const MAIN_STATS: { key: ShowCategory; label: string }[] = [
+  { key: '我的舞台', label: '《我的舞台》' },
+  { key: 'B A FIGHTER', label: '《B A FIGHTER》' },
+  { key: 'B A FIGHTER 2.0', label: '《B A FIGHTER 2.0》' },
+  { key: 'B·RISE梦之门', label: '《B·RISE梦之门》' },
+  { key: '不眠之夜', label: '《不眠之夜》' },
+];
+
+function categoryStats(key: ShowCategory, label: string): IShowStat {
   const items = ALL_PERFORMANCES.filter((item) => classifyShow(item.show) === key);
-  return { label, count: items.length, ...(withSpan ? { span: dateSpan(items) } : {}) };
-});
+  return { label, count: items.length, span: dateSpan(items) };
+}
+
+/** 代役场次按所属公演分组，按最早日期排序，每组一行（场次 + 起止日期） */
+const DEPUTY_STATS: IShowStat[] = Array.from(
+  ALL_PERFORMANCES.filter((item) => classifyShow(item.show) === '代役').reduce(
+    (groups, item) => {
+      const title = deputySetlist(item.show);
+      const list = groups.get(title) ?? [];
+      list.push(item);
+      groups.set(title, list);
+      return groups;
+    },
+    new Map<string, IPerformance[]>(),
+  ),
+)
+  .sort((a, b) => a[1][0].date.localeCompare(b[1][0].date))
+  .map(([title, items]) => ({ label: `【代役】${title}`, count: items.length, span: dateSpan(items) }));
+
+/** 分类统计（主系列 + 代役分组 + 其他特殊场次 + 助演，均由明细自动统计） */
+export const SHOW_STATS: IShowStat[] = [
+  ...MAIN_STATS.map(({ key, label }) => categoryStats(key, label)),
+  ...DEPUTY_STATS,
+  categoryStats('其他特殊场次', '其他特殊场次'),
+  categoryStats('助演', '助演'),
+];
 
 export interface IMilestone {
   label: string;

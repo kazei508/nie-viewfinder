@@ -15,5 +15,8 @@ export const PENDING_TEXT = '待补充';
 /** 暂无 B 站录播回放时的兜底文案 */
 export const NO_RECORDING_TEXT = '暂无公演回放';
 
+/** 统计面板说明：助演场次不计入公演总场数 */
+export const GUEST_NOTE_TEXT = '助演场次不计入公演总场数';
+
 /** 作者联系方式（待补充） */
 export const AUTHOR_CONTACT = '待补充';
