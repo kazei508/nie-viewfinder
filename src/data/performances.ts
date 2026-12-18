@@ -354,7 +354,7 @@ const DEPUTY_STATS: IShowStat[] = Array.from(
   ),
 )
   .sort((a, b) => a[1][0].date.localeCompare(b[1][0].date))
-  .map(([title, items]) => ({ label: title, count: items.length, span: dateSpan(items) }));
+  .map(([title, items]) => ({ label: `【代役】${title}`, count: items.length, span: dateSpan(items) }));
 
 /** 分类统计（主系列 + 代役分组 + 其他特殊场次 + 助演，均由明细自动统计） */
 export const SHOW_STATS: IShowStat[] = [
