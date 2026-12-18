@@ -265,6 +265,10 @@ export const PERFORMANCE_YEARS: IPerformanceYear[] = [
       { no: 229, date: '2026.12.13', show: 'TEAM B《不眠之夜》巡演 广州站' },
     ],
   },
+  {
+    year: '2027',
+    items: [],
+  },
 ];
 
 type ShowCategory =

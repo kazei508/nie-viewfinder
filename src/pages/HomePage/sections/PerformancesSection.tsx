@@ -3,6 +3,7 @@ import { Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import SectionHeading from '@/components/SectionHeading';
+import { PENDING_TEXT } from '@/data/config';
 import { PERFORMANCE_TOTAL, PERFORMANCE_YEARS, SHOW_STATS, MILESTONES, isGuestShow } from '@/data/performances';
 import {
   BODY,
@@ -15,7 +16,7 @@ import { cn } from '@/lib/utils';
 
 const MONO = "font-['IBM_Plex_Mono']";
 
-/** 四个年份的取景面板色板：枚红 / 金 / 蓝 / 粉四色相的低饱和浅色版本（底色 + 文字 + 描边 + 年份字体气质） */
+/** 各年份取景面板色板：枚红 / 金 / 蓝 / 粉四色相的低饱和浅色版本（底色 + 文字 + 描边 + 年份字体气质） */
 const YEAR_PALETTES = [
   {
     // 2023：枚红调（浅枚红 / 藕粉底 + 深莓果红字）
@@ -58,6 +59,19 @@ const YEAR_PALETTES = [
   },
   {
     // 2026：粉调（浅樱花粉底 + 深枚粉字）
+    surface: 'border-[#CFB0BA] bg-[linear-gradient(158deg,#FDF6F8_0%,#F2E1E6_100%)]',
+    hoverBg: 'hover:bg-[#F7E8EC]',
+    corner: 'border-[#6B4048]/40',
+    yearType: "font-['Noto_Serif_SC'] text-[30px] font-semibold tracking-[0.08em] md:text-[38px]",
+    year: 'text-[#5A2338]',
+    count: 'text-[#7A2F48] tracking-[0.10em]',
+    hud: 'text-[#9A6E7E]',
+    meta: 'text-[#7C4557]',
+    line: 'bg-[#6B4048]/28',
+    btn: 'border-[#6B4048]/32 group-hover:border-[#6B4048]/62',
+  },
+  {
+    // 2027：暂沿用 2026 粉调（待 2027 内容确定后可另配色）
     surface: 'border-[#CFB0BA] bg-[linear-gradient(158deg,#FDF6F8_0%,#F2E1E6_100%)]',
     hoverBg: 'hover:bg-[#F7E8EC]',
     corner: 'border-[#6B4048]/40',
@@ -327,6 +341,13 @@ export default function PerformancesSection() {
                         <p className={cn('mt-1.5 text-[13px] leading-relaxed', BODY)}>{item.show}</p>
                       </li>
                     ))}
+                    {group.items.length === 0 ? (
+                      <li className="px-5 py-4 md:px-8">
+                        <span className={cn(MONO, 'text-[11px] tracking-[0.12em]', palette.meta)}>
+                          {PENDING_TEXT}
+                        </span>
+                      </li>
+                    ) : null}
                   </motion.ul>
                 ) : null}
               </article>
