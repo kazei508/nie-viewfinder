@@ -189,10 +189,15 @@ export default function PerformancesSection() {
               </span>
               <div className="flex flex-col gap-1.5">
                 {MILESTONES.map((m) => (
-                  <span key={m.label} className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                    <span className={cn(MONO, 'text-[12px] font-bold leading-none', GOLD)}>{m.label}</span>
-                    <span className={cn(MONO, 'text-[10px] tracking-[0.08em] text-[#5C666F]')}>{m.date}</span>
-                    <span className="text-[10px] tracking-[0.04em] text-[#5C666F]">{m.show}</span>
+                  <span key={m.label} className="flex gap-2">
+                    <span aria-hidden="true" className={cn('mt-[6px] size-1.5 shrink-0 rounded-full', GOLD)} />
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="flex flex-wrap items-baseline gap-x-1.5">
+                        <span className={cn(MONO, 'text-[12px] font-bold leading-none', GOLD)}>{m.label}</span>
+                        <span className={cn(MONO, 'text-[10px] tracking-[0.08em]', GOLD)}>{m.date}</span>
+                      </span>
+                      <span className="text-[10px] leading-relaxed tracking-[0.04em] text-[#5C666F]">{m.show}</span>
+                    </span>
                   </span>
                 ))}
               </div>
