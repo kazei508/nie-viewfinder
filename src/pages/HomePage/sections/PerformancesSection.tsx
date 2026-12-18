@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { Minus, Plus } from 'lucide-react';
+import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import SectionHeading from '@/components/SectionHeading';
-import { PENDING_TEXT } from '@/data/config';
+import { NO_RECORDING_TEXT, PENDING_TEXT } from '@/data/config';
 import { PERFORMANCE_TOTAL, PERFORMANCE_YEARS, SHOW_STATS, MILESTONES, isGuestShow } from '@/data/performances';
 import {
   BODY,
@@ -342,8 +342,32 @@ export default function PerformancesSection() {
                           )}
                         </div>
 
-                        {/* 公演名称另起一行 */}
-                        <p className={cn('mt-1.5 text-[13px] leading-relaxed', BODY)}>{item.show}</p>
+                        {/* 公演名称另起一行；右侧录播跳转或兜底占位 */}
+                        <div className="mt-1.5 flex items-start justify-between gap-3">
+                          <p className={cn('min-w-0 text-[13px] leading-relaxed', BODY)}>{item.show}</p>
+
+                          {item.video ? (
+                            <a
+                              href={item.video}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="查看 B 站录播"
+                              aria-label={`查看《${item.show}》B站录播`}
+                              className="mt-0.5 flex shrink-0 items-center gap-1 text-[#8A672A] transition-colors duration-200 hover:text-[#C9A45F]"
+                            >
+                              <ArrowUpRight className="size-3.5" />
+                            </a>
+                          ) : (
+                            <span
+                              className={cn(
+                                MONO,
+                                'mt-0.5 shrink-0 text-right text-[10px] leading-relaxed tracking-[0.08em] text-[#8B949B]',
+                              )}
+                            >
+                              {NO_RECORDING_TEXT}
+                            </span>
+                          )}
+                        </div>
                       </li>
                     ))}
                     {group.items.length === 0 ? (
