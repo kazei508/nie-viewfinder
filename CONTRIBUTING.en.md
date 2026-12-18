@@ -117,54 +117,246 @@ Output goes to `dist/` (git-ignored; do not commit it). A clean, error-free buil
    git rebase upstream/main
    ```
 
-## 7. Staged Releases & Changelog
+## 7. Review, Merging & Changelog
 
-The site is **not updated on a fixed schedule**. Changes batch up and ship together: day-to-day work accumulates on feature branches, and only at a release point are they merged into `main`, deployed, and logged.
+This site **no longer batches releases**: as soon as a PR is merged into `main`, it is built and shipped. Merging therefore depends on when the maintainer has time, not on waiting for a "release day".
 
-### 7.1 Accumulating changes
+### 7.1 What happens after you open a PR
 
-- Commit all work on feature branches; do not merge directly into `main`. Parallel changes stay isolated.
-- Feature branches can be pushed to the remote; Cloudflare generates preview deployments for non-`main` branches so you can review before merging.
+1. **Automated checks**: GitHub Actions runs type checking, ESLint, and the static build (the Verify workflow).
+2. **Automatic preview**: Cloudflare creates an isolated preview URL for your branch (like `https://<branch-name>.nyjfans.pages.dev`). Open it from the Cloudflare comment on the PR to see the real result; the live site is untouched.
+3. **Maintainer review**: the changes and the preview are reviewed; when there is time, it is merged directly.
+4. **Merge means ship**: after merging into `main`, Cloudflare deploys to https://nyjfans.top, usually live within 1–2 minutes.
 
-### 7.2 Release flow
+### 7.2 How long does it take, and how to follow up
 
-1. The maintainer decides a batch (a related set of content / features) is ready to ship.
-2. Pull the latest `main`, then run `npm run typecheck`, `npm run lint`, and `bash tools/build-static.sh` locally to confirm there are no errors.
-3. Update the in-site changelog (see 7.4).
-4. Open PRs for the feature branches; after review, merge them into `main`. Cloudflare deploys automatically.
-5. Tag and push the release version (see 7.3).
+- There is no fixed turnaround. The maintainer **merges whenever there is time**; a pending PR does not affect the live site, so waiting is fine.
+- **If a PR sits for a long time with no merge and no rejection comment, just ping the maintainer in the group chat** and share the PR link.
+- Do not send only "are you there?" — send the **PR link plus one sentence** (what changed, when you hope it goes live). That is the fastest.
+- If changes are requested: keep committing to the **same branch** and push again; the PR updates automatically. No need to open a new one.
 
-### 7.3 Version numbers (semantic versioning)
+### 7.3 The maintainer writes the changelog
 
-- Format: `vMAJOR.MINOR.PATCH`, e.g. `v1.0.0`.
-  - `MAJOR`: a major overhaul or a breaking structural change;
-  - `MINOR`: a new feature / content section;
-  - `PATCH`: a small fix, copy or style tweak.
-- Tag the commit that was merged into `main` for the release:
-
-  ```bash
-  git tag v1.0.0
-  git push origin v1.0.0
-  ```
-
-### 7.4 Changelog entries
-
-- The in-site log lives in the `CHANGELOG` array at the top of `src/pages/HomePage/sections/AuthorSection.tsx`; **the newest entry goes first**.
-- Each entry records the date and this batch of changes, grouped as Added / Changed / Fixed, and credits contributors when applicable. Example:
+- The in-site changelog lives in the `CHANGELOG` array at the top of `src/pages/HomePage/sections/AuthorSection.tsx`; **the newest entry goes first**.
+- **The maintainer writes it at merge time; contributors do not need to touch this file** (several PRs editing the same spot causes conflicts, and one owner is simpler).
+- Entries are grouped as Added / Changed / Fixed, and contributors may be credited:
 
   ```ts
-  { date: '2026.12.15', text: 'Added: two new quotes; Changed: performance card layout. Thanks to @xxx.' },
+  { date: '2026.12.20', text: 'Added: 50-show milestone row in the performance stats card; Fixed: yearly count rules. Thanks to @xxx.' },
   ```
 
-### 7.5 Pre-release checklist
+### 7.4 Version numbers (decided case by case, not on a fixed cadence)
+
+- Releases are no longer cut "every so often". When writing the changelog, the maintainer decides whether this change deserves its own version: **worth it — add a version number; a few small fixes — skip it**.
+- When a version is used, it still follows semantic versioning `vMAJOR.MINOR.PATCH`:
+  - `MAJOR`: major overhaul or a breaking structural change;
+  - `MINOR`: a new feature / content section;
+  - `PATCH`: a small fix, copy or style tweak.
+- The tag goes on the merged `main` commit:
+
+  ```bash
+  git tag v1.1.0
+  git push origin v1.1.0
+  ```
+
+- Version numbers are maintained by the maintainer only; contributors do not need to handle them.
+
+### 7.5 After merging
+
+- Once merged, the branch can be deleted: GitHub shows a **Delete branch** button after merging; clean up the local one with `git branch -d <branch>`.
+- Sync your local copy:
+
+  ```bash
+  git checkout main
+  git pull origin main
+  ```
+
+### 7.6 Self-check before opening a PR (contributors)
 
 - [ ] `npm run typecheck`, `npm run lint`, and `bash tools/build-static.sh` all pass
-- [ ] The in-site CHANGELOG has a new entry for this batch
 - [ ] No leftover debug code, no secrets / tokens committed
-- [ ] Placeholder content (e.g. quotes still to be filled) is not shipped live
-- [ ] A version tag is created and pushed after merging to `main`
+- [ ] Placeholder content ("to be filled" fields) is neither deleted nor hard-coded
+- [ ] The PR description states what changed, why, and which section you checked
 
-## 8. Project Layout
+> The changelog and version tags are the maintainer's job — **you do not need to edit `CHANGELOG` in `AuthorSection.tsx`**.
+
+## 8. Where the Data for Each Section Lives (no coding required)
+
+This section is for people who **only add content and do not write logic**: all site text and data live in a few `.ts` files under `src/data/`. You only need to **copy an existing entry, keep the same shape, and replace the text inside the quotes** — no TypeScript knowledge needed.
+
+### 8.1 Three rules before you start
+
+1. **Only change the text inside quotes**; do not touch the structure: `{ }`, `[ ]`, `,`, `:`.
+2. **Entries must be separated by commas** (English commas). A trailing comma after the last entry is optional, but none in between may be missing.
+3. **Never put a straight ASCII apostrophe `'` inside the text** (it terminates the string). Use typographic quotes " " or 《》 instead.
+
+Two more: save the file as **UTF-8**; if unsure after editing, run `npm run dev` locally to check, or just open a PR and look at the Cloudflare preview.
+
+### 8.2 Overview: which file to edit for which section
+
+| Section | Data file | What you add | Component change needed |
+| --- | --- | --- | --- |
+| Profile | `src/data/profile.ts` | Height, fan name, skills, hobbies, photo path | No |
+| Social links | `src/data/socials.ts` | Add/remove platform cards, account URLs | No |
+| Anniversaries | `src/data/anniversaries.ts` | Debut / team-join dates and copy | No |
+| Timeline | `src/data/timeline.ts` | New timeline nodes | No |
+| Quotes | `src/data/quotes.ts` | Quote text and source | No |
+| Performances | `src/data/performances.ts` | Date and title of each show | No |
+| Site name / slogan | `src/data/config.ts` | Site name, English name, slogans | No |
+| Navigation | `src/data/nav.ts` | Header menu items | Usually no (only when adding/removing sections) |
+
+### 8.3 How to edit each section
+
+#### 8.3.1 Profile — `src/data/profile.ts`
+
+The whole file is a **single object** (`export const PROFILE = { ... }`). Change values; do not add or remove keys.
+
+```ts
+nicknames: ['捏捏', '麻薯', '小聂'],        // array: separate items with English commas, each in single quotes
+height: '166cm',
+supportColor: '银白色',
+supportColorHex: '#E8ECEF',
+fanName: '肉肉',
+catchPhrase: '待补充',                     // replace this text with the real catch phrase
+skills: ['干饭', '跳舞', '钢琴'],           // array: keep quotes and commas when adding/removing
+hobbies: ['花钱', '开车', '看吃播'],
+```
+
+- Fields that are not public yet stay as `'待补充'`; the UI renders them in a muted placeholder style. **Do not delete the field.**
+- `photoUrl` points to an image in `public/images/`. To swap the photo, put the file there first, then update the path (e.g. `'/images/formula.jpg'`).
+
+#### 8.3.2 Social links — `src/data/socials.ts`
+
+An array; one card per platform. **To add one, copy a whole `{ ... }` block** and edit the fields:
+
+```ts
+{
+  key: 'weibo-3',                 // unique id, must not duplicate another entry
+  platform: '微博',
+  initial: 'WB',                  // Latin monogram shown on the card
+  accountName: '账号名称',
+  description: '一句话说明这个账号是做什么的。',
+  url: 'https://weibo.com/u/xxxxxxxxxx',
+  status: 'active',               // active = live; pending = to be filled
+  tag: '官方',                    // optional label; omit it and no tag is shown
+},
+```
+
+- `key` must be unique; without `url` the card cannot be clicked through.
+
+#### 8.3.3 Anniversaries — `src/data/anniversaries.ts`
+
+Only two cards (debut / team join). Edit dates and copy:
+
+```ts
+{
+  id: 'debut',                    // 'debut' or 'team' — do not change
+  label: 'DEBUT',
+  title: '出道 / 入团日',
+  date: '2023-03-11',             // hyphen format, used for counting days
+  dateLabel: '2023.03.11',        // dotted format, used for display
+  cornerLabel: '出道',
+  footerText: '2023.03.11 以BEJ48十二期生身份出道',
+  verb: '已陪伴',
+},
+```
+
+- **`date` uses hyphens `YYYY-MM-DD`; `dateLabel` uses dots `YYYY.MM.DD`.** Do not mix them.
+- The birthday constants at the end (`BIRTH_YEAR` / `BIRTH_MONTH` / `BIRTH_DAY`) drive the birthday countdown — confirm with the maintainer before changing.
+
+#### 8.3.4 Timeline — `src/data/timeline.ts`
+
+An array sorted by time. To add a node, copy a block, edit it, and **insert it in the right chronological position**:
+
+```ts
+{
+  id: 't20270101',                // recommended: t + date, to keep ids unique
+  date: '2027-01-01',             // hyphen format; use '' when the date is unknown
+  dateLabel: '2027.01.01',        // dotted format, shown on the page
+  title: '节点标题',
+  desc: '',                       // description, may be empty
+  badge: '新公演首演',             // optional badge
+},
+```
+
+- Placeholder nodes (`pending: true`) stay at the end of the array; do not insert anything after them in the middle.
+- An empty `date` renders as the muted placeholder style.
+
+#### 8.3.5 Quotes — `src/data/quotes.ts`
+
+An array. When you add a real quote, **delete the whole `pending: true` line**, otherwise it keeps the muted "to be filled" look:
+
+```ts
+{
+  id: '4',                                  // incrementing and unique
+  content: '语录正文，原话照录，不要自行改写。',
+  source: '2026.06.19 《明天也是不会改变的一天》生日公演',
+},
+```
+
+- Write the source as fully as possible (date + show / occasion) so it can be verified later.
+
+#### 8.3.6 Performances — `src/data/performances.ts` (edited most often)
+
+The structure is **grouped by year**, one `items` array per year, one line per show:
+
+```ts
+{
+  year: '2026',
+  items: [
+    { no: 179, date: '2026.01.02', show: 'TEAM B《B·RISE梦之门》剧场公演' },
+    { no: 180, date: '2026.01.11', show: 'TEAM B《B·RISE梦之门》剧场公演' },
+  ],
+},
+```
+
+**Follow these rules and you will rarely go wrong:**
+
+1. `date` uses dots `YYYY.MM.DD`; `no` is a global running number — **continue after the previous show**.
+2. **Insert in date order.** Do not just append at the end of the array: the site's stats and milestones accumulate in array order, so out-of-order entries break the numbers.
+3. When a new year starts, **open a new year block**: `{ year: '2027', items: [ ... ] }`, continuing the `no` sequence.
+4. How `show` is written decides which category it lands in:
+   - Guest (助演) shows: start with **`【助演】`**, e.g. `【助演】TEAM E《遗忘的国度》剧场公演`;
+   - Substitute (代役) shows: start with **`【代役】`**;
+   - Main series are matched by book-title marks: `《我的舞台》`, `《B A FIGHTER》`, `《B A FIGHTER》2.0`, `《B·RISE梦之门》`, `《不眠之夜》`;
+   - Anything else falls into "other special shows".
+5. Copy the official title as-is; do not append notes like "第X场" or "合集", which can break the classification.
+
+**All of the following are computed automatically — never edit these numbers by hand**: total show count, per-year counts, per-category stats (with date ranges), and the every-50-shows milestone row. Guest shows never count toward the total (already excluded in code).
+
+#### 8.3.7 Site name and slogans — `src/data/config.ts`
+
+```ts
+export const SITE_NAME = '捏捏的取景框';
+export const SITE_TAGLINE = 'BEJ48 TEAM B · 聂渝景 非官方粉丝应援站';
+export const SLOGAN_MAIN = '爱的本质是「被看见」，愿你能被更多人看见';
+```
+
+Edit the text inside the quotes only. Do not rename the variables (`SITE_NAME` etc.) or the page will not find the value.
+
+#### 8.3.8 Navigation — `src/data/nav.ts`
+
+```ts
+{ label: '公演场次记录', hash: '#performances', icon: 'stage' },
+```
+
+- `hash` must match the section's `id`;
+- `icon` must be one of the names declared in `NavIconKey` at the top of the file (e.g. `stage`, `quote`);
+- **Adding or removing a section is a structural change** that also touches components — check with the maintainer first.
+
+### 8.4 Self-check after editing
+
+| Symptom | Most likely cause |
+| --- | --- |
+| Blank page / build fails with `Unexpected token` | A missing or extra comma between entries |
+| A large block turns red and everything after it breaks | A straight apostrophe `'` inside the Chinese text terminated the string |
+| typecheck reports a missing property | A field name is misspelled (e.g. `dateLable`) or a required field was deleted |
+| Performance numbers do not add up | New shows were not inserted in date order, or the `show` prefix / book-title marks are wrong |
+| Newly added Chinese characters fall back to a system font | Many new characters require rerunning the font subsetting script (DEPLOY section 4) — ask the maintainer |
+
+Check order: `npm run typecheck` → `npm run lint` → `bash tools/build-static.sh`. All three clean, then open the PR.
+
+## 9. Project Layout
 
 ```
 nie-viewfinder/
@@ -186,22 +378,9 @@ nie-viewfinder/
 └── CONTRIBUTING.md        # Chinese version of this guide
 ```
 
-### Section → Data File → Component
+All section components live in `src/pages/HomePage/sections/`. To add a new home-page section, follow the existing pattern and import it in the home page entry. For which data file belongs to which section, see the **overview in 8.2**.
 
-| Section | Data file | Section component |
-| --- | --- | --- |
-| Profile | `src/data/profile.ts` | `ProfileSection.tsx` |
-| Social links | `src/data/socials.ts` | `SocialSection.tsx` |
-| Anniversaries | `src/data/anniversaries.ts` | `AnniversarySection.tsx` |
-| Timeline | `src/data/timeline.ts` | `TimelineSection.tsx` |
-| Quotes | `src/data/quotes.ts` | `QuotesSection.tsx` |
-| Performances | `src/data/performances.ts` | `PerformancesSection.tsx` |
-| Navigation | `src/data/nav.ts` | `Header.tsx` |
-| Site name / slogan | `src/data/config.ts` | referenced in several places |
-
-All section components live in `src/pages/HomePage/sections/`. To add a new home-page section, follow the existing section pattern and import it in the home page entry.
-
-## 9. Notes
+## 10. Notes
 
 - **Never commit secrets, tokens, or passwords.** Cloudflare and GitHub authorization live in the platform dashboard and local Git config, not in the repo. `node_modules/`, `dist/`, and `logs/` are ignored — do not force them in.
 - **Copyright**: this is an unofficial fan site. Names, photos, footage, and text belong to their original owners and Beijing STAR48 Media; added content is for non-commercial display only and does not represent the official group.
@@ -209,3 +388,4 @@ All section components live in `src/pages/HomePage/sections/`. To add a new home
 - Do not modify `src/components/ui/*` (locked shadcn/ui components) or the build entry/config. Ask the maintainer first if unsure.
 - **Visual style**: the whole site follows a cold-silver viewfinder language — square or near-square corners, 1px thin lines, generous whitespace, low-saturation cool silver. Avoid pink-purple gradients, hearts, rounded large cards, or any cutesy look. Placeholder ("to be filled") fields use a dashed border with muted text; do not hard-code placeholder copy into the page.
 - Keep the fixed facts in the site (name, nickname, birthday, representative color, fan club name, etc.) consistent with the current `src/data/`; verify before editing rather than relying on memory.
+- **The changelog and version numbers are maintained by the maintainer at merge time** — contributors do not edit `CHANGELOG` or create tags.
