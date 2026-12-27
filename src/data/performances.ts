@@ -265,6 +265,8 @@ export const PERFORMANCE_YEARS: IPerformanceYear[] = [
       { no: 227, date: '2026.11.29', show: 'TEAM B《不眠之夜》剧场公演', video: 'https://www.bilibili.com/video/BV1UQ1QztE6D' },
       { no: 228, date: '2026.12.05', show: 'TEAM B《不眠之夜》剧场公演', video: 'https://www.bilibili.com/video/BV1DDCTzYEP9' },
       { no: 229, date: '2026.12.13', show: 'TEAM B《不眠之夜》巡演 广州站', video: 'https://www.bilibili.com/video/BV1vYC2zEEtZ' },
+      { no: 230, date: '2026.12.20', show: 'TEAM B《不眠之夜》剧场公演', video: ' https://www.bilibili.com/video/BV1SxUZznEHZ' },
+      { no: 231, date: '2026.12.26', show: 'TEAM B《不眠之夜》剧场公演', video: ' https://www.bilibili.com/video/BV1rESJzvEm6' },
     ],
   },
   {
